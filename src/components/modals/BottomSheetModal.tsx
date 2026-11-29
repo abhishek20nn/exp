@@ -180,12 +180,13 @@ export function BottomSheetModal(): React.JSX.Element {
     );
   };
 
+  const snapPoints = useMemo(() => ['65%', '90%'], []);
+
   return (
     <GorhomBottomSheetModal
       key={sheetSessionId}
       ref={sheetRef}
-      enableDynamicSizing
-      maxDynamicContentSize={maxDynamicContentSize}
+      snapPoints={snapPoints}
       enablePanDownToClose
       enableDismissOnClose
       keyboardBehavior="interactive"

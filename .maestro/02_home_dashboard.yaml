@@ -17,4 +17,7 @@ appId: com.rently.android
     id: "alerts-bell-button"
     optional: true
 - takeScreenshot: "05_notifications_sheet"
+- tapOn:
+    id: "modal-close-button"
+    optional: true
 - back
