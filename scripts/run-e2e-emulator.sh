@@ -9,7 +9,19 @@ while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1
   echo "Waiting for sys.boot_completed=1..."
   sleep 2
 done
+
+while [ "$(adb shell getprop init.svc.bootanim 2>/dev/null | tr -d '\r')" = "running" ]; do
+  echo "Waiting for boot animation to stop..."
+  sleep 1
+done
 echo "Android Emulator is online and ready!"
+
+# Dismiss keyguard, disable animations, and clear system dialogs
+adb shell input keyevent 82 2>/dev/null || true
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS 2>/dev/null || true
 
 # Create test artifacts directory
 mkdir -p test-artifacts
@@ -28,6 +40,12 @@ fi
 
 echo "Installing APK onto Emulator: $APK_FILE"
 adb install -r "$APK_FILE"
+
+# Pre-warm app
+echo "Pre-warming application..."
+adb shell am start -n com.rently.android/.MainActivity
+sleep 5
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS 2>/dev/null || true
 
 # Execute Maestro E2E Test Suite across every click
 echo "Executing Maestro E2E Test Suite..."

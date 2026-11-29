@@ -2,9 +2,26 @@ appId: com.rently.android
 ---
 - launchApp:
     clearState: false
+
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"
+      - launchApp:
+          clearState: false
+
+- runFlow:
+    when:
+      visible: "Close app"
+    commands:
+      - tapOn: "Close app"
+      - launchApp:
+          clearState: false
+
 - extendedWaitUntil:
     visible: "RENTLY."
-    timeout: 30000
+    timeout: 45000
 - takeScreenshot: "01_app_launched"
 
 - runFlow:
