@@ -1,6 +1,7 @@
 appId: com.rently.android
 ---
-- tapOn: "Properties"
+- tapOn:
+    id: "tab-properties"
 - extendedWaitUntil:
     visible: "blueprint"
     timeout: 10000

@@ -1,6 +1,7 @@
 appId: com.rently.android
 ---
-- tapOn: "Tenants"
+- tapOn:
+    id: "tab-tenants"
 - extendedWaitUntil:
     visible: "Tenants & Agreements"
     timeout: 10000

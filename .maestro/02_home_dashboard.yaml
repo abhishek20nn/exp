@@ -20,4 +20,6 @@ appId: com.rently.android
 - tapOn:
     id: "modal-close-button"
     optional: true
-- back
+- extendedWaitUntil:
+    visible: "COLLECTED"
+    timeout: 5000

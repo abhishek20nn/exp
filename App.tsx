@@ -97,11 +97,11 @@ export default function App({
       <SafeAreaProvider>
         <PortfolioProvider db={db} now={now}>
           <ToastProvider>
-            <BottomSheetModalProvider>
-              <ModalProvider>
+            <ModalProvider>
+              <BottomSheetModalProvider>
                 <AppShell securityGate={SecurityGateComponent} />
-              </ModalProvider>
-            </BottomSheetModalProvider>
+              </BottomSheetModalProvider>
+            </ModalProvider>
             <ToastBanner />
           </ToastProvider>
         </PortfolioProvider>

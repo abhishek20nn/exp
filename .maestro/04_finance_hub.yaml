@@ -1,6 +1,7 @@
 appId: com.rently.android
 ---
-- tapOn: "Finance"
+- tapOn:
+    id: "tab-finance"
 - extendedWaitUntil:
     visible: "Finance & Rent"
     timeout: 10000
