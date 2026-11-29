@@ -1,0 +1,21 @@
+appId: com.rently.android
+---
+- tapOn: "Properties"
+- extendedWaitUntil:
+    visible: "OCCUPANCY"
+    timeout: 10000
+- takeScreenshot: "06_properties_tab"
+
+- tapOn:
+    text: "Aurora"
+    optional: true
+- takeScreenshot: "07_property_aurora"
+
+- tapOn:
+    text: "Skyline"
+    optional: true
+- takeScreenshot: "08_property_skyline"
+
+- tapOn:
+    text: "PrimeNest"
+    optional: true

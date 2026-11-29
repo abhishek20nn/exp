@@ -1,0 +1,16 @@
+appId: com.rently.android
+---
+- tapOn: "Tenants"
+- extendedWaitUntil:
+    visible: "TENANTS"
+    timeout: 10000
+- takeScreenshot: "15_tenants_list"
+
+- tapOn:
+    id: "tenant-search-input"
+    optional: true
+- inputText: "Rajesh"
+- takeScreenshot: "16_tenant_search_result"
+- eraseText:
+    characters: 10
+    optional: true

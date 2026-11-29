@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../App.tsx",
+    "../src/theme.ts",
+    "../src/types/**/*.ts",
+    "../src/domain/**/*.ts"
+  ]
+}

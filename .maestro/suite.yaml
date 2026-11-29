@@ -1,0 +1,8 @@
+appId: com.rently.android
+---
+- runFlow: 01_launch_and_auth.yaml
+- runFlow: 02_home_dashboard.yaml
+- runFlow: 03_properties_floorplan.yaml
+- runFlow: 04_finance_hub.yaml
+- runFlow: 05_tenants_directory.yaml
+- runFlow: 06_profile_settings.yaml

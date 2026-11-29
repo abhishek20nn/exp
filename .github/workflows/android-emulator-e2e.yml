@@ -1,0 +1,122 @@
+name: Universal Android Emulator E2E Suite
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e-emulator-test:
+    name: Android Emulator KVM × Maestro E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Enable KVM Hardware Acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install NPM Dependencies
+        run: npm ci || npm install
+
+      - name: Verify Unit & Static Test Harness
+        run: |
+          npm run typecheck
+          npm test -- --runInBand
+
+      - name: Setup Android SDK Platforms
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+
+      - name: Build Dual-ABI Release APK (x86_64 for Emulator + arm64-v8a for Phone)
+        run: |
+          python3 scripts/ci-patch-aars.py
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64,arm64-v8a -Dorg.gradle.workers.max=2 --no-daemon
+          cd ..
+          ls -lh android/app/build/outputs/apk/release/
+
+      - name: Install Maestro CLI
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+
+      - name: Run Android Emulator & Execute Maestro E2E Flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          heap-size: 512M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            export PATH="$HOME/.maestro/bin:$PATH"
+            adb wait-for-device
+            
+            # Start background logcat capture
+            mkdir -p test-artifacts
+            adb logcat -v time > test-artifacts/emulator-logcat.log &
+            LOGCAT_PID=$!
+            
+            # Install the dual-ABI release APK
+            APK_FILE=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+            echo "Installing APK onto Emulator: $APK_FILE"
+            adb install -r "$APK_FILE"
+            
+            # Execute Maestro End-to-End Test Suite across every click
+            echo "Executing Maestro E2E Test Suite..."
+            maestro test --format junit --output test-artifacts/report.xml .maestro/suite.yaml || TEST_EXIT=$?
+            
+            # Stop logcat capture
+            kill $LOGCAT_PID 2>/dev/null || true
+            
+            if [ "${TEST_EXIT:-0}" -ne 0 ]; then
+              echo "=========================================================="
+              echo "  CRASH OR TEST FAILURE DETECTED - EXTRACTING CRASH DUMP"
+              echo "=========================================================="
+              grep -E -C 5 "FATAL|AndroidRuntime|ReactNative|com.rently.android" test-artifacts/emulator-logcat.log | tail -n 120 || true
+              exit $TEST_EXIT
+            fi
+            
+            echo "All Maestro E2E Clicks Verified Successfully on Emulator!"
+
+      - name: Upload Test Evidence & Production APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-verified-deliverables
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            test-artifacts/
+            ~/.maestro/tests/**/*
+          retention-days: 14

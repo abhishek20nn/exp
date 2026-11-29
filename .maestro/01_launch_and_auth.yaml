@@ -1,0 +1,18 @@
+appId: com.rently.android
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "RENTLY."
+    timeout: 30000
+- takeScreenshot: "01_app_launched"
+
+- runFlow:
+    when:
+      visible: "ENTER 4-DIGIT MPIN"
+    commands:
+      - tapOn: "1"
+      - tapOn: "2"
+      - tapOn: "3"
+      - tapOn: "4"
+      - takeScreenshot: "02_mpin_entered"
