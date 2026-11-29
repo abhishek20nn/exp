@@ -17,5 +17,4 @@ appId: com.rently.android
     id: "notifications-bell-btn"
     optional: true
 - takeScreenshot: "05_notifications_sheet"
-- back:
-    optional: true
+- back

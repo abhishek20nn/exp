@@ -11,6 +11,4 @@ appId: com.rently.android
     optional: true
 - inputText: "Rajesh"
 - takeScreenshot: "16_tenant_search_result"
-- eraseText:
-    characters: 10
-    optional: true
+- eraseText: 10
