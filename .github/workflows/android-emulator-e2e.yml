@@ -79,36 +79,7 @@ jobs:
           heap-size: 512M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            export PATH="$HOME/.maestro/bin:$PATH"
-            adb wait-for-device
-            
-            # Start background logcat capture
-            mkdir -p test-artifacts
-            adb logcat -v time > test-artifacts/emulator-logcat.log &
-            LOGCAT_PID=$!
-            
-            # Install the dual-ABI release APK
-            APK_FILE=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
-            echo "Installing APK onto Emulator: $APK_FILE"
-            adb install -r "$APK_FILE"
-            
-            # Execute Maestro End-to-End Test Suite across every click
-            echo "Executing Maestro E2E Test Suite..."
-            maestro test --format junit --output test-artifacts/report.xml .maestro/suite.yaml || TEST_EXIT=$?
-            
-            # Stop logcat capture
-            kill $LOGCAT_PID 2>/dev/null || true
-            
-            if [ "${TEST_EXIT:-0}" -ne 0 ]; then
-              echo "=========================================================="
-              echo "  CRASH OR TEST FAILURE DETECTED - EXTRACTING CRASH DUMP"
-              echo "=========================================================="
-              grep -E -C 5 "FATAL|AndroidRuntime|ReactNative|com.rently.android" test-artifacts/emulator-logcat.log | tail -n 120 || true
-              exit $TEST_EXIT
-            fi
-            
-            echo "All Maestro E2E Clicks Verified Successfully on Emulator!"
+          script: bash scripts/run-e2e-emulator.sh
 
       - name: Upload Test Evidence & Production APK
         if: always()
@@ -118,5 +89,4 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/*.apk
             test-artifacts/
-            ~/.maestro/tests/**/*
           retention-days: 14
