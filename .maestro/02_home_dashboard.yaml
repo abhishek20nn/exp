@@ -1,7 +1,7 @@
 appId: com.rently.android
 ---
 - extendedWaitUntil:
-    visible: "TOTAL COLLECTED"
+    visible: "COLLECTED"
     timeout: 15000
 - takeScreenshot: "03_home_dashboard"
 
@@ -14,7 +14,7 @@ appId: com.rently.android
     optional: true
 
 - tapOn:
-    id: "notifications-bell-btn"
+    id: "alerts-bell-button"
     optional: true
 - takeScreenshot: "05_notifications_sheet"
 - back

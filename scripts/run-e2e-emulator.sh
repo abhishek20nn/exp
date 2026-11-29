@@ -41,8 +41,9 @@ echo "Stopping logcat capture (PID: $LOGCAT_PID)..."
 kill $LOGCAT_PID 2>/dev/null || true
 
 # Copy Maestro screenshots to test-artifacts
+mkdir -p test-artifacts/maestro-screenshots
+find . -maxdepth 2 -name "*.png" -exec cp {} test-artifacts/maestro-screenshots/ \; 2>/dev/null || true
 if [ -d "$HOME/.maestro/tests" ]; then
-  mkdir -p test-artifacts/maestro-screenshots
   cp -r "$HOME/.maestro/tests"/* test-artifacts/maestro-screenshots/ 2>/dev/null || true
 fi
 

@@ -2,7 +2,7 @@ appId: com.rently.android
 ---
 - tapOn: "Properties"
 - extendedWaitUntil:
-    visible: "OCCUPANCY"
+    visible: "blueprint"
     timeout: 10000
 - takeScreenshot: "06_properties_tab"
 
@@ -19,3 +19,4 @@ appId: com.rently.android
 - tapOn:
     text: "PrimeNest"
     optional: true
+- takeScreenshot: "09_property_primenest"

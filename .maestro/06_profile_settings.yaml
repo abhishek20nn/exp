@@ -2,9 +2,12 @@ appId: com.rently.android
 ---
 - tapOn: "Profile"
 - extendedWaitUntil:
-    visible: "OWNER PROFILE"
+    visible: "Payment & UPI VPA"
     timeout: 10000
-- takeScreenshot: "17_profile_settings"
+- takeScreenshot: "16_profile_settings"
 
 - tapOn: "Home"
-- takeScreenshot: "18_return_home_complete"
+- extendedWaitUntil:
+    visible: "COLLECTED"
+    timeout: 10000
+- takeScreenshot: "17_return_home_complete"

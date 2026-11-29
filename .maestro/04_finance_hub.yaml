@@ -2,37 +2,21 @@ appId: com.rently.android
 ---
 - tapOn: "Finance"
 - extendedWaitUntil:
-    visible: "LEDGER"
+    visible: "Finance & Rent"
     timeout: 10000
-- takeScreenshot: "09_finance_ledger"
+- takeScreenshot: "10_finance_ledger"
 
 - tapOn:
-    text: "Overdue"
+    text: "Expenses"
     optional: true
-- takeScreenshot: "10_ledger_overdue"
+- takeScreenshot: "11_finance_expenses"
 
 - tapOn:
-    text: "Paid"
+    text: "Splitter"
     optional: true
-- takeScreenshot: "11_ledger_paid"
+- takeScreenshot: "12_finance_splitter"
 
-- tapOn: "Expenses"
-- extendedWaitUntil:
-    visible: "Add Expense"
+- tapOn:
+    text: "Reports"
     optional: true
-    timeout: 5000
-- takeScreenshot: "12_finance_expenses"
-
-- tapOn: "Splitter"
-- extendedWaitUntil:
-    visible: "Shared Pool"
-    optional: true
-    timeout: 5000
-- takeScreenshot: "13_finance_splitter"
-
-- tapOn: "Reports"
-- extendedWaitUntil:
-    visible: "NET OPERATING INCOME"
-    optional: true
-    timeout: 5000
-- takeScreenshot: "14_finance_reports"
+- takeScreenshot: "13_finance_reports"
