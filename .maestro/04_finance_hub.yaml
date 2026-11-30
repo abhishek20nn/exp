@@ -3,7 +3,7 @@ appId: com.rently.android
 - tapOn:
     id: "tab-finance"
 - extendedWaitUntil:
-    visible: "Finance & Rent"
+    visible: "Ledger"
     timeout: 10000
 - takeScreenshot: "10_finance_ledger"
 

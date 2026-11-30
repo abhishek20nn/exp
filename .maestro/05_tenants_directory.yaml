@@ -3,7 +3,7 @@ appId: com.rently.android
 - tapOn:
     id: "tab-tenants"
 - extendedWaitUntil:
-    visible: "Tenants & Agreements"
+    visible: "Add Renter"
     timeout: 10000
 - takeScreenshot: "14_tenants_list"
 

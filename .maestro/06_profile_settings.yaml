@@ -3,7 +3,7 @@ appId: com.rently.android
 - tapOn:
     id: "tab-profile"
 - extendedWaitUntil:
-    visible: "Payment & UPI VPA"
+    visible: "Property Owner"
     timeout: 10000
 - takeScreenshot: "16_profile_settings"
 
